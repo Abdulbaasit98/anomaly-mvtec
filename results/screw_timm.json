@@ -1,0 +1,12 @@
+{
+  "category": "screw",
+  "backbone": "timm",
+  "weights": "models/wide_resnet50_2.pth",
+  "img_size": 256,
+  "bank_size": 50000,
+  "selection": "random",
+  "n_train": 320,
+  "n_test": 160,
+  "image_auroc": 0.8579626972740316,
+  "pixel_auroc": 0.9886788950639567
+}

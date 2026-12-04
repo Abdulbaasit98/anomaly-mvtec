@@ -7,16 +7,30 @@ The image score is the highest patch score; the patch scores, upsampled and smoo
 
 ## Results
 
-| Category | Backbone | Memory bank | Selection | Test images | Image AUROC | Pixel AUROC |
-|---|---|---|---|---|---|---|
-| bottle | Wide-ResNet-50-2 (ImageNet) | 50,000 patches | random | 83 | 1.00 | 0.987 |
-| bottle | YOLOv8n (fallback backbone) | 50,000 patches | random | 83 | 1.00 | 0.986 |
+Wide-ResNet-50-2 (ImageNet) features, 50,000-patch memory bank with random subsampling, 256 px input.
+Bottle was run on CPU; the other categories on a Colab GPU (NVIDIA L4), under a minute each.
 
-Source files: `results/bottle_timm.json`, `results/bottle_yolo.json`. Input size 256 px, 209 training images.
+| Category | Train images | Test images | Image AUROC | Pixel AUROC |
+|---|---|---|---|---|
+| bottle | 209 | 83 | 1.000 | 0.987 |
+| capsule | 219 | 132 | 0.963 | 0.990 |
+| carpet | 280 | 117 | 0.989 | 0.988 |
+| metal_nut | 220 | 115 | 0.996 | 0.988 |
+| screw | 320 | 160 | 0.858 | 0.989 |
+| **mean (5 categories)** | | | **0.961** | **0.988** |
+
+Per-category files: `results/<category>_timm.json`.
+
+What the numbers say:
+- Defect localization is strong in every category (pixel AUROC 0.988 to 0.990).
+- Screw is the weak case (image AUROC 0.858). Screws appear at many rotations and the defects are small,
+  so a random 50k bank may miss rare but normal patches. Greedy coreset selection, which keeps the most
+  spread-out patches, is the planned test of that explanation.
 
 Limits:
-- One category so far. This is not a full MVTec AD benchmark and should not be compared with published PatchCore numbers.
-- The memory bank uses random subsampling instead of the paper's greedy coreset. A greedy coreset on 2 CPU cores did not finish on a 10k bank; it needs a faster implementation or a GPU.
+- 5 of the 15 MVTec AD categories. The mean is over these 5 only and is not comparable with published full-benchmark PatchCore results.
+- Random subsampling instead of the paper's greedy coreset.
+- An earlier fallback run on bottle with a YOLOv8n backbone gave image AUROC 1.00 and pixel AUROC 0.986 (`results/bottle_yolo.json`).
 
 ## Run
 
@@ -31,7 +45,7 @@ Results are written to `results/<category>_<backbone>.json`. The data (MVTec AD,
 
 ## Next
 
-- Run more categories (capsule, screw, carpet, metal_nut) and report a per-category table.
+- Run the remaining 10 categories.
 - Add greedy coreset selection and compare it with random subsampling at the same bank size.
 
 ## Run more categories in Colab

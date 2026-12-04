@@ -1,0 +1,12 @@
+{
+  "category": "carpet",
+  "backbone": "timm",
+  "weights": "models/wide_resnet50_2.pth",
+  "img_size": 256,
+  "bank_size": 50000,
+  "selection": "random",
+  "n_train": 280,
+  "n_test": 117,
+  "image_auroc": 0.9887640449438202,
+  "pixel_auroc": 0.9878373050225813
+}
