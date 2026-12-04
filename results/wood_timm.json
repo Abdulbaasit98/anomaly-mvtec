@@ -1,0 +1,12 @@
+{
+  "category": "wood",
+  "backbone": "timm",
+  "weights": "models/wide_resnet50_2.pth",
+  "img_size": 256,
+  "bank_size": 50000,
+  "selection": "random",
+  "n_train": 247,
+  "n_test": 79,
+  "image_auroc": 0.9868421052631577,
+  "pixel_auroc": 0.9263133754068006
+}

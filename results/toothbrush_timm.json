@@ -1,0 +1,12 @@
+{
+  "category": "toothbrush",
+  "backbone": "timm",
+  "weights": "models/wide_resnet50_2.pth",
+  "img_size": 256,
+  "bank_size": 50000,
+  "selection": "random",
+  "n_train": 60,
+  "n_test": 42,
+  "image_auroc": 0.9416666666666667,
+  "pixel_auroc": 0.9895755938765126
+}

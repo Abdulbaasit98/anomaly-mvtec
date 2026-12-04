@@ -1,0 +1,12 @@
+{
+  "category": "cable",
+  "backbone": "timm",
+  "weights": "models/wide_resnet50_2.pth",
+  "img_size": 256,
+  "bank_size": 50000,
+  "selection": "random",
+  "n_train": 224,
+  "n_test": 150,
+  "image_auroc": 0.9923163418290855,
+  "pixel_auroc": 0.9880291386595912
+}
