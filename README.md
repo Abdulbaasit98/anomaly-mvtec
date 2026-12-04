@@ -38,4 +38,4 @@ Results are written to `results/<category>_<backbone>.json`. The data (MVTec AD,
 
 https://colab.research.google.com/github/Abdulbaasit98/anomaly-mvtec/blob/main/notebooks/mvtec_categories.ipynb
 
-Put the MVTec AD category archives (for example `capsule.tar.xz`) in Google Drive under `MyDrive/mvtec/`, choose a GPU runtime, and run all cells.
+Choose a GPU runtime and run all cells. Category archives are downloaded into Google Drive under `MyDrive/mvtec/` if they are not there yet.
