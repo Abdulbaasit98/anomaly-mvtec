@@ -33,3 +33,9 @@ Results are written to `results/<category>_<backbone>.json`. The data (MVTec AD,
 
 - Run more categories (capsule, screw, carpet, metal_nut) and report a per-category table.
 - Add greedy coreset selection and compare it with random subsampling at the same bank size.
+
+## Run more categories in Colab
+
+https://colab.research.google.com/github/Abdulbaasit98/anomaly-mvtec/blob/main/notebooks/mvtec_categories.ipynb
+
+Put the MVTec AD category archives (for example `capsule.tar.xz`) in Google Drive under `MyDrive/mvtec/`, choose a GPU runtime, and run all cells.

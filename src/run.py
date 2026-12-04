@@ -32,6 +32,7 @@ def main():
     ap.add_argument("--bank", type=int, default=50_000)
     ap.add_argument("--selection", choices=["random", "coreset"], default="random")
     ap.add_argument("--out", type=Path, default=Path("results"))
+    ap.add_argument("--device", default="cuda" if torch.cuda.is_available() else "cpu")
     args = ap.parse_args()
 
     torch.manual_seed(0)
@@ -40,7 +41,7 @@ def main():
     print(f"{args.category}: train={len(train_ds)} test={len(test_ds)}")
 
     model = PatchCoreLite(build_backbone(args.backbone, args.weights), max_bank=args.bank,
-                          selection=args.selection)
+                          selection=args.selection, device=args.device)
     model.fit(DataLoader(train_ds, batch_size=8, shuffle=False, num_workers=0))
     print("memory bank:", tuple(model.bank.shape))
 

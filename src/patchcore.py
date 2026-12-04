@@ -149,7 +149,7 @@ class PatchCoreLite:
 
 def gaussian_blur(x: torch.Tensor, sigma: float) -> torch.Tensor:
     k = int(4 * sigma + 1) | 1
-    coords = torch.arange(k, dtype=x.dtype) - k // 2
+    coords = torch.arange(k, dtype=x.dtype, device=x.device) - k // 2
     g = torch.exp(-(coords ** 2) / (2 * sigma ** 2))
     g = g / g.sum()
     kernel = (g[:, None] * g[None, :])[None, None]
