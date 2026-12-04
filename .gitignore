@@ -1,0 +1,9 @@
+data/
+models/
+__pycache__/
+*.pyc
+NOTES.md
+src/distill*.py
+results/distill*.json
+results/synth_yolo.json
+results/bank10k/

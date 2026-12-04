@@ -1,0 +1,12 @@
+{
+  "category": "bottle",
+  "backbone": "timm",
+  "weights": "models/wide_resnet50_2.pth",
+  "img_size": 256,
+  "bank_size": 50000,
+  "selection": "random",
+  "n_train": 209,
+  "n_test": 83,
+  "image_auroc": 1.0,
+  "pixel_auroc": 0.9871052547858757
+}

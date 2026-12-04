@@ -1,0 +1,12 @@
+{
+  "category": "bottle",
+  "backbone": "yolo",
+  "weights": "../models/yolov8n.pt",
+  "img_size": 256,
+  "bank_size": 50000,
+  "selection": "random",
+  "n_train": 209,
+  "n_test": 83,
+  "image_auroc": 1.0,
+  "pixel_auroc": 0.985860921821262
+}
